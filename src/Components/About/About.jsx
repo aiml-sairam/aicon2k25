@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import ScratchCard from "react-scratchcard-v2";
+import CustomScratchCard from "./CustomScratchCard";
 
 const DEBUG_MODE = false;
 const images = [
@@ -203,28 +203,15 @@ export default function About() {
               className="flex flex-col items-center text-center group"
             >
               <div className="relative w-40 h-40 md:w-48 md:h-48 overflow-hidden shadow-lg transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.8)]">
-                <div className="w-full h-full">
-                  <ScratchCard
-                    width={192} // Match md:w-48 (192px)
-                    height={192} // Match md:h-48 (192px)
-                    image="/coreteam/jaya-new.webp"
-                    finishPercent={20}
-                    onComplete={() => {}}
-                    brushSize={20}
-                    fadeOutOnComplete={false}
-                    style={{ width: '100%', height: '100%' }}
-                  >
-                    <div 
-                      style={{ 
-                        width: '192px', 
-                        height: '192px',
-                        backgroundImage: 'url(/coreteam/zoho.webp)',
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center'
-                      }}
-                    />
-                  </ScratchCard>
-                </div>
+                <CustomScratchCard
+                  width={192}
+                  height={192}
+                  scratchImage="/coreteam/jaya-new.webp"
+                  hiddenImage="/coreteam/zoho.webp"
+                  brushSize={20}
+                  finishPercent={20}
+                  onComplete={() => {}}
+                />
               </div>
               <h3 className="mt-4 text-white text-base md:text-lg font-medium">
                 {member.name}
