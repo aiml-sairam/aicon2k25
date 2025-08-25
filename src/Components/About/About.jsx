@@ -189,7 +189,7 @@ export default function About() {
       // Special easter egg logic for Jayachandiran
       if (member.isSpecial) {
         const currentUnixTime = Math.floor(Date.now() / 1000);
-        const targetUnixTime = 1756139400;
+        const targetUnixTime = 1756225800;
 
         // Debug mode: always show easter egg, otherwise use time-based logic
         const showEasterEgg = DEBUG_MODE || (currentUnixTime >= targetUnixTime);
