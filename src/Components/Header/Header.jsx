@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const headerVariants = {
   hidden: { y: -24, opacity: 0 },
@@ -35,6 +35,7 @@ const mobileItem = {
 
 export default function Header({ profile }) {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <motion.header
@@ -57,17 +58,40 @@ export default function Header({ profile }) {
       {/* Right: Desktop Nav (hidden on mobile) */}
       <nav className="pointer-events-auto absolute top-5 right-20 font-poppins hidden md:block">
         <ul className="flex items-center gap-2 rounded-full pl-5 pr-2 py-2">
-          {["About", "Events", "Contact"].map((label, i) => (
-            <motion.li key={label} variants={itemVariants} custom={i + 1}>
+          <motion.li variants={itemVariants} custom={1}>
+            <Link
+              to="/"
+              className={`px-4 py-2 rounded-full text-sm transition flex items-center ${
+                location.pathname === '/' 
+                  ? 'bg-white/20 text-white' 
+                  : 'text-white/90 hover:text-white hover:bg-white/10'
+              }`}
+              aria-label="Home"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </Link>
+          </motion.li>
+          {[
+            { label: "About", path: "/about" },
+            { label: "Events", path: "/events" },
+            { label: "Contact", path: "/contact" }
+          ].map((item, i) => (
+            <motion.li key={item.label} variants={itemVariants} custom={i + 2}>
               <Link
-                to={`/${label.toLowerCase()}`}
-                className="px-4 py-2 rounded-full text-sm text-white/90 hover:text-white hover:bg-white/10 transition"
+                to={item.path}
+                className={`px-4 py-2 rounded-full text-sm transition ${
+                  location.pathname === item.path 
+                    ? 'bg-white/20 text-white' 
+                    : 'text-white/90 hover:text-white hover:bg-white/10'
+                }`}
               >
-                {label}
+                {item.label}
               </Link>
             </motion.li>
           ))}
-          <motion.li variants={itemVariants} custom={4}>
+          <motion.li variants={itemVariants} custom={5}>
             <a
               href="/brochure.pdf"
               download="AICON-2025-Brochure.pdf"
@@ -129,6 +153,22 @@ export default function Header({ profile }) {
             <motion.ul
               className="rounded-2xl border border-white/15 bg-black/70 backdrop-blur-md shadow-xl overflow-hidden"
             >
+              <motion.li variants={mobileItem}>
+                <Link
+                  to="/"
+                  onClick={() => setOpen(false)}
+                  className={`block px-5 py-3 text-sm transition flex items-center gap-2 ${
+                    location.pathname === '/' 
+                      ? 'bg-white/20 text-white' 
+                      : 'text-white/90 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Home
+                </Link>
+              </motion.li>
               {[
                 { label: "About", to: "/about" },
                 { label: "Events", to: "/events" },
@@ -138,7 +178,11 @@ export default function Header({ profile }) {
                   <Link
                     to={item.to}
                     onClick={() => setOpen(false)}
-                    className="block px-5 py-3 text-sm text-white/90 hover:text-white hover:bg-white/10 transition"
+                    className={`block px-5 py-3 text-sm transition ${
+                      location.pathname === item.to 
+                        ? 'bg-white/20 text-white' 
+                        : 'text-white/90 hover:text-white hover:bg-white/10'
+                    }`}
                   >
                     {item.label}
                   </Link>

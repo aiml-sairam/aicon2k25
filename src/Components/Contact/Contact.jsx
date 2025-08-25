@@ -52,6 +52,22 @@ const Contact = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
   };
 
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
+
   return (
     <div className="bg-black min-h-screen py-16 px-6 md:px-12">
       <div className="max-w-6xl mx-auto space-y-16">
@@ -59,8 +75,7 @@ const Contact = () => {
         <motion.div
           variants={fadeUp}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          animate="visible"
           className="text-center space-y-4 mb-12"
         >
           <h1 className="text-4xl md:text-6xl lg:mt-5 font-bold text-white tracking-wide">
@@ -73,17 +88,20 @@ const Contact = () => {
         </motion.div>
 
         {/* Cards Section */}
-        {cards.map((card, index) => (
-          <motion.div
-            key={index}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            className={`flex flex-col md:flex-row items-center gap-6 rounded-2xl overflow-hidden p-6 bg-zinc-900/60 shadow-lg ${shadowColors[index]} ${
-              index % 2 === 1 ? "md:flex-row-reverse" : ""
-            }`}
-          >
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          className="space-y-16"
+        >
+          {cards.map((card, index) => (
+            <motion.div
+              key={index}
+              variants={cardVariants}
+              className={`flex flex-col md:flex-row items-center gap-6 rounded-2xl overflow-hidden p-6 bg-zinc-900/60 shadow-lg ${shadowColors[index]} ${
+                index % 2 === 1 ? "md:flex-row-reverse" : ""
+              }`}
+            >
             {/* Image */}
             <div className="w-full md:w-1/2">
               <img
@@ -104,6 +122,7 @@ const Contact = () => {
             </div>
           </motion.div>
         ))}
+        </motion.div>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 /* ---------- BACKGROUND SLIDES ---------- */
 const SLIDES = ["/st.webp", "/wednesday.webp", "/sg.webp", "/vd.webp"]; // place in /public
@@ -140,24 +141,28 @@ export default function Hero() {
                   className="mt-6 flex flex-wrap gap-3"
                   variants={slideLeftToRight}
                 >
-                  <a
-                    href="#register"
+                  <Link
+                    to="/events"
                     className="inline-flex items-center gap-2 rounded-md bg-[#FF0000] hover:bg-red-400 text-black font-medium px-5 py-2 transition"
                     aria-label="Register for AICON'25"
                   >
                     <span>▶</span>
                     <span>Register</span>
-                  </a>
+                  </Link>
 
                   <a
-                    href="#explore"
+                    href="/brochure.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-md border border-white/40 hover:border-white/70 text-white font-medium px-5 py-2 bg-white/0 hover:bg-white/10 transition"
-                    aria-label="Explore AICON'25"
+                    aria-label="Download AICON'25 Brochure"
                   >
                     <span>ℹ</span>
                     <span>More Info</span>
                   </a>
                 </motion.div>
+
+
               </motion.div>
             </div>
 
