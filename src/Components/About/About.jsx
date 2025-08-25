@@ -100,13 +100,13 @@ export default function About() {
               AICON'25
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-gray-300">
-              AICON’25 marks the standalone symposium exclusively organized by
+              AICON'25 marks the standalone symposium exclusively organized by
               the Department of CSE (AIML) at Sri Sairam Engineering College.
               This flagship event is set to bring together brilliant minds,
               industry experts, and enthusiastic learners to explore the
               frontiers of Artificial Intelligence and Machine Learning. With
               technical talks, innovative competitions, and engaging workshops,
-              AICON’25 is designed to inspire and empower the next generation of
+              AICON'25 is designed to inspire and empower the next generation of
               AI innovators.
             </p>
           </div>
@@ -220,8 +220,8 @@ export default function About() {
   {/* Media Team Grid */}
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 w-[92%] md:w-[60%]">
     {[
-      { name: "Reena Devi P", subtitle: "Third Year", img: "/mediateam/reena.webp" },
-      { name: "Devadharshan S", subtitle: "Third Year", img: "/mediateam/deva.webp" },
+      { name: "Reena Devi P", subtitle: "Third Year", img: "/mediateam/reena.webp" },
+      { name: "Devadharshan S", subtitle: "Third Year", img: "/mediateam/deva.webp" },
     ].map((member, index) => (
       <motion.div
         key={index}
@@ -258,42 +258,68 @@ export default function About() {
     Event Coordinators
   </h2>
 
-  {/* Event Coordinators Grid */}
-  <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-6 w-[92%] md:w-[85%]">
-    {[
-      { name: "Nikil M", subtitle: "Third Year", img: "/eventcoordinators/nikil.webp" },
-      { name: "Abirami S", subtitle: "Third Year", img: "/eventcoordinators/abirami.webp" },
-      { name: "Reena Devi P", subtitle: "Third Year", img: "/mediateam/reena.webp" },
-      { name: "Sanjai Kumar K S", subtitle: "Third Year", img: "/eventcoordinators/sanjai.webp" },
-      { name: "Muthu Selvi N", subtitle: "Third Year", img: "/eventcoordinators/muthu.webp" },
-      { name: "Muthukumaran S", subtitle: "Third Year", img: "/eventcoordinators/muthukumaran.webp" },
-      { name: "Avighnaa Thirumaran", subtitle: "Third Year", img: "/eventcoordinators/avighnaa.webp" },
-      { name: "Vijay Srinivas R V", subtitle: "Third Year", img: "/eventcoordinators/vijay.webp" },
-      { name: "Ranjith Kumar S", subtitle: "Third Year", img: "/eventcoordinators/ranjith.webp" },
-      { name: "Praveen V", subtitle: "Third Year", img: "/eventcoordinators/praveen.webp" },
-      { name: "Dafne Francina J", subtitle: "Third Year", img: "/eventcoordinators/dafne.webp" },
-      { name: "Sankari R V", subtitle: "Third Year", img: "/eventcoordinators/sankari.webp" },
-      
-    ].map((member, index) => (
-      <motion.div
-        key={index}
-        whileHover={{ scale: 1.05 }}
-        className="flex flex-col items-center text-center group"
-      >
-        <div className="relative w-32 h-32 md:w-36 md:h-36 overflow-hidden shadow-lg transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.8)]">
-          <img
-            src={member.img}
-            alt={member.name}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <h3 className="mt-2 md:mt-4 text-white text-sm md:text-base font-medium">
-          {member.name}
-        </h3>
-        <hr className="w-6 border-t-2 border-red-600 my-1" />
-        <p className="text-gray-300 text-xs md:text-sm">{member.subtitle}</p>
-      </motion.div>
-    ))}
+  {/* Event Coordinators Grid - Evenly spaced rows */}
+  <div className="w-[92%] md:w-[85%] space-y-8">
+    {/* First Row - 6 items evenly spaced */}
+    <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-6 justify-items-center">
+      {[
+        { name: "Nikil M", subtitle: "Third Year", img: "/eventcoordinators/nikil.webp" },
+        { name: "Abirami S", subtitle: "Third Year", img: "/eventcoordinators/abirami.webp" },
+        { name: "Sanjai Kumar K S", subtitle: "Third Year", img: "/eventcoordinators/sanjai.webp" },
+        { name: "Muthu Selvi N", subtitle: "Third Year", img: "/eventcoordinators/muthu.webp" },
+        { name: "Muthukumaran S", subtitle: "Third Year", img: "/eventcoordinators/muthukumaran.webp" },
+        { name: "Avighnaa Thirumaran", subtitle: "Third Year", img: "/eventcoordinators/avighnaa.webp" },
+      ].map((member, index) => (
+        <motion.div
+          key={index}
+          whileHover={{ scale: 1.05 }}
+          className="flex flex-col items-center text-center group"
+        >
+          <div className="relative w-32 h-32 md:w-36 md:h-36 overflow-hidden shadow-lg transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.8)]">
+            <img
+              src={member.img}
+              alt={member.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <h3 className="mt-2 md:mt-4 text-white text-sm md:text-base font-medium">
+            {member.name}
+          </h3>
+          <hr className="w-6 border-t-2 border-red-600 my-1" />
+          <p className="text-gray-300 text-xs md:text-sm">{member.subtitle}</p>
+        </motion.div>
+      ))}
+    </div>
+
+    {/* Second Row - 5 items evenly spaced with proper spacing */}
+    <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 gap-6 justify-items-center max-w-5xl mx-auto">
+      {[
+        { name: "Vijay Srinivas R V", subtitle: "Third Year", img: "/eventcoordinators/vijay.webp" },
+        { name: "Ranjith Kumar S", subtitle: "Third Year", img: "/eventcoordinators/ranjith.webp" },
+        { name: "Praveen V", subtitle: "Third Year", img: "/eventcoordinators/praveen.webp" },
+        { name: "Dafne Francina J", subtitle: "Third Year", img: "/eventcoordinators/dafne.webp" },
+        { name: "Sankari R V", subtitle: "Third Year", img: "/eventcoordinators/sankari.webp" },
+      ].map((member, index) => (
+        <motion.div
+          key={index}
+          whileHover={{ scale: 1.05 }}
+          className="flex flex-col items-center text-center group"
+        >
+          <div className="relative w-32 h-32 md:w-36 md:h-36 overflow-hidden shadow-lg transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.8)]">
+            <img
+              src={member.img}
+              alt={member.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <h3 className="mt-2 md:mt-4 text-white text-sm md:text-base font-medium">
+            {member.name}
+          </h3>
+          <hr className="w-6 border-t-2 border-red-600 my-1" />
+          <p className="text-gray-300 text-xs md:text-sm">{member.subtitle}</p>
+        </motion.div>
+      ))}
+    </div>
   </div>
 </motion.div>
 
